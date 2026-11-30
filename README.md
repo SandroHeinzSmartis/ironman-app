@@ -19,6 +19,12 @@ Einträge, Krankheitstage und Einstellungen liegen im Speicher des Handys (Siche
 - **Grafik:** Wochenstunden, Trainingszustand, Stunden nach Sportart, Lauf-km, Velostunden, Schwimm-km, Gewicht (Eingabe 3× pro Woche auch auf „Heute“), Ø Puls.
 - **Essen:** Tagebuch mit allen Nährwerten und Sollwerten (Grundbedarf kg × 24 × 1,3 plus Training nach MET; KH 4–8 g/kg je nach Trainingsdauer; Eiweiss 1,8 g/kg; Fett Rest, mind. 1 g/kg; Wasser 35 ml/kg + 600 ml pro Trainingsstunde), Verpflegung pro Einheit (ab 75 min 60 g KH/h, im Rennen 80 g, 600 ml/h), Wasserzähler, Essensplan pro Wochentag, Einkaufsliste, eigene Lebensmittel. Nährwerte in lebensmittel.js sind Richtwerte.
 
+## Plan ab 7.12.2026
+Neu aufgebaut am 30.11.2026 nach Sandros Stand (200 m Kraul am Stück, 10 km locker in 60 min, längster Lauf 20 km, Velo 50 km in 2 h auf der Rolle). 30 Wochen, Phasen: Wiedereinstieg, Grundlage, Marathonblock, Erholung, Ironman-Block, Tapering. Neujahrsmarathon als Halbmarathon (2 Runden), Zürich Marathon mit 50 km Velo davor.
+- `tools/plan_dez2026.py` erzeugt den Plan,
+- `tools/plan_in_excel.py <alt.xlsx> <neu.xlsx>` schreibt ihn ins Excel (Formeln, Formate und Diagramme bleiben),
+- `tools/excel_zu_plan.py <excel> plan.json` macht daraus die App-Daten.
+
 ## Plan aktualisieren
 Excel ändern, dann:
 ```

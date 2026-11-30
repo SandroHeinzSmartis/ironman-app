@@ -1,4 +1,4 @@
-const CACHE = 'ironman-v6';
+const CACHE = 'ironman-v7';
 const FILES = ['./', 'index.html', 'style.css', 'app.js', 'lebensmittel.js', 'grafik.js', 'essen.js', 'plan.json', 'manifest.webmanifest', 'icon.svg', 'icon-180.png', 'icon-192.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(

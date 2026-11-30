@@ -41,11 +41,11 @@ for r in wb['Anleitung'].iter_rows(values_only=True):
 
 # Wettkämpfe und Tests mit Ziel aus dem Plan; 'art' bestimmt die Prognose
 WETTKAEMPFE = [
-    {'datum': '2027-01-01', 'name': 'Neujahrsmarathon Zürich', 'art': 'marathon', 'ziel': '3:59–4:13 h, kein Zeitziel', 'zielMin': 245},
-    {'datum': '2027-03-07', 'name': 'Halbmarathon-Test', 'art': 'halbmarathon', 'ziel': '1:40 h', 'zielMin': 100},
-    {'datum': '2027-04-11', 'name': 'Zürich Marathon', 'art': 'marathon', 'ziel': '3:29 h', 'zielMin': 209},
-    {'datum': '2027-06-19', 'name': 'Spiezathlon', 'art': 'olympisch', 'ziel': '1,5 km / 40 km / 10 km', 'zielMin': 165},
-    {'datum': '2027-07-04', 'name': 'Ironman Switzerland', 'art': 'ironman', 'ziel': 'Schwimmen 1:20–1:35, Marathon 4:10–4:45', 'zielMin': 770},
+    {'datum': '2027-01-01', 'name': 'Neujahrsmarathon Zürich (Halbmarathon)', 'art': 'halbmarathon', 'ziel': '2:07–2:15 h, locker', 'zielMin': 130},
+    {'datum': '2027-03-07', 'name': 'Halbmarathon-Test', 'art': 'halbmarathon', 'ziel': '1:55 h', 'zielMin': 115},
+    {'datum': '2027-04-11', 'name': 'Zürich Marathon', 'art': 'marathon_nach_velo', 'ziel': '4:05–4:20 h nach 50 km Velo', 'zielMin': 250},
+    {'datum': '2027-06-19', 'name': 'Spiezathlon', 'art': 'olympisch', 'ziel': '1,5 km / 40 km / 10 km', 'zielMin': 180},
+    {'datum': '2027-07-04', 'name': 'Ironman Switzerland', 'art': 'ironman', 'ziel': 'Schwimmen 1:35–1:50, Marathon 4:45–5:15', 'zielMin': 835},
 ]
 
 plan = {

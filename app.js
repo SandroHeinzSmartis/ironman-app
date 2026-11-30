@@ -259,6 +259,7 @@ function schaetzungJetzt(w) {
   const L = leistung();
   if (w.art === 'ironman') { const p = prognose(); return p.ausDaten ? p.total : null; }
   if (w.art === 'marathon') return L.lauf(42.2);
+  if (w.art === 'marathon_nach_velo') { const m = L.lauf(42.2); return m && m * 1.05; } // 50 km Velo vorher kosten rund 5 %
   if (w.art === 'halbmarathon') return L.lauf(21.1);
   if (w.art === 'olympisch') {
     const z = L.lauf(10);
@@ -285,8 +286,9 @@ function planTreue() {
 function hochrechnung(w) {
   const tage = zustand?.tage || [];
   const heute = tage.findIndex(t => t.datum >= today());
-  const ziel = tage.find(t => t.datum === w.datum);
-  if (!ziel) return null;
+  const zi = tage.findIndex(t => t.datum === w.datum);
+  if (zi < 0) return null;
+  const ziel = tage[Math.max(0, zi - 1)]; // Stand am Vorabend, ohne die Belastung des Rennens selbst
   const treue = planTreue();
   const fitJetzt = heute > 0 ? tage[heute - 1].fitness : (setting('startFitness') ?? 85);
   let fit = fitJetzt;
@@ -634,7 +636,8 @@ content.addEventListener('submit', e => {
     const v = Object.fromEntries(new FormData(e.target));
     for (const k in v) {
       const s = v[k].trim();
-      if (!s) delete lokal[k]; else lokal[k] = ['athleteId', 'apiKey'].includes(k) ? s : Number(s);
+      const wert = ['athleteId', 'apiKey'].includes(k) ? s : Number(s);
+      if (!s || wert === plan.einstellungen?.[k]) delete lokal[k]; else lokal[k] = wert;
     }
     save('einstellungen', lokal); toast('Gespeichert.'); neuRechnen();
     if (lokal.athleteId && lokal.apiKey) sync(false);
@@ -655,6 +658,7 @@ content.addEventListener('change', async e => {
 
 fetch('plan.json').then(r => r.json()).then(p => {
   plan = p;
+  if (lokal.planstart !== plan.planstart) { delete lokal.startFitness; lokal.planstart = plan.planstart; save('einstellungen', lokal); }
   const zaehler = {};
   for (const u of plan.einheiten) {
     const k = `${u.datum}-${u.sport}`;
